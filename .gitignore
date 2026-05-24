@@ -1,0 +1,98 @@
+# tarpon-trace .gitignore
+# started this like 4 times, pretty sure Marcus deleted the last one by accident
+
+# --- build stuff ---
+dist/
+build/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+target/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+
+# node junk
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.npm/
+.yarn/
+
+# --- satellite / telemetry keys ---
+# DO NOT commit these. I mean it. JIRA-8827
+*.sat.key
+*.satkeys
+sat_credentials.json
+satellite_config.local.*
+telemetry_auth.json
+gps_api_secrets.*
+# Fatima said it was fine to keep the staging one in S3 but not here
+*.access_token
+
+# --- local tournament data ---
+# these are too big and also half of them are wrong anyway
+tournament_seeds/
+local_seeds/
+seed_data/
+*.seed.json
+*.tournament.local
+fixtures/local/
+# TODO: ask Dmitri about the 2024 gulf coast seed format before we import again
+catch_records_local/
+*.catch.bak
+
+# --- secrets that keep ending up here somehow (!!!!) ---
+.env
+.env.local
+.env.*.local
+config.local.js
+config.local.py
+secrets.yml
+# 不要动这个 — do not touch
+*.pem
+*.p12
+*.pfx
+credentials.json
+service_account.json
+
+# --- IDE / OS noise ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.history/
+
+# coverage / test artifacts
+coverage/
+.coverage
+*.lcov
+htmlcov/
+.pytest_cache/
+.tox/
+
+# logs
+logs/
+*.log
+*.log.*
+
+# docker local overrides
+docker-compose.override.yml
+
+# misc — probably fine to just leave this here
+scratch/
+tmp/
+# пока не трогать
